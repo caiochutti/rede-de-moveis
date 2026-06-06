@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rede Casa Nobre | Móveis com Elegância</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header__logo">
+      <span class="header__logo-icon">⬡</span>
+      <div>
+        <span class="header__brand">Rede Casa Nobre</span>
+        <span class="header__tagline">Móveis & Decoração</span>
+      </div>
+    </div>
+    <button class="cart-toggle" id="cartToggle" aria-label="Abrir carrinho">
+      <span class="cart-toggle__icon">🛒</span>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__content">
+      <p class="hero__pre">Coleção Exclusiva 2025</p>
+      <h1 class="hero__title">Transforme sua<br /><em>casa em lar</em></h1>
+      <p class="hero__sub">Móveis selecionados com elegância e qualidade para cada ambiente da sua vida.</p>
+    </div>
+    <div class="hero__pattern"></div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- PRODUTOS -->
+    <section class="produtos-section">
+      <div class="section-header">
+        <h2 class="section-title">Nossos Produtos</h2>
+        <span class="section-line"></span>
+      </div>
+      <div id="loading" class="loading">
+        <div class="loading__spinner"></div>
+        <p>Carregando produtos...</p>
+      </div>
+      <div id="errorMsg" class="error-msg" style="display:none">
+        ⚠️ Não foi possível carregar os produtos. Verifique se a API está rodando na porta 3000.
+      </div>
+      <div class="produtos-grid" id="produtosGrid"></div>
+    </section>
+
+  </main>
+
+  <!-- CART SIDEBAR -->
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-sidebar__overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar__panel">
+      <div class="cart-header">
+        <h2 class="cart-header__title">Carrinho</h2>
+        <button class="cart-close" id="cartClose">✕</button>
+      </div>
+
+      <div class="cart-items" id="cartItems">
+        <div class="cart-empty" id="cartEmpty">
+          <span class="cart-empty__icon">🛒</span>
+          <p>Seu carrinho está vazio.</p>
+        </div>
+      </div>
+
+      <div class="cart-footer" id="cartFooter" style="display:none">
+        <div class="cart-total">
+          <span>Total</span>
+          <span id="cartTotal">R$ 0,00</span>
+        </div>
+        <button class="btn-checkout" id="btnCheckout">Ir para Checkout →</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal-overlay" id="checkoutModal" style="display:none">
+    <div class="modal">
+      <div class="modal__header">
+        <h2 class="modal__title">Finalizar Pedido</h2>
+        <button class="modal__close" id="modalClose">✕</button>
+      </div>
+
+      <div class="modal__body">
+        <!-- Resumo do Pedido -->
+        <div class="order-summary" id="orderSummary"></div>
+
+        <!-- Formulário -->
+        <form class="checkout-form" id="checkoutForm" novalidate>
+          <fieldset class="form-group">
+            <legend class="form-legend">Dados do Cliente</legend>
+            <div class="form-field">
+              <label for="clienteNome">Nome completo *</label>
+              <input type="text" id="clienteNome" placeholder="Seu nome completo" required />
+            </div>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <legend class="form-legend">Endereço de Entrega</legend>
+            <div class="form-row">
+              <div class="form-field form-field--grow">
+                <label for="endRua">Rua / Avenida *</label>
+                <input type="text" id="endRua" placeholder="Nome da rua" required />
+              </div>
+              <div class="form-field form-field--small">
+                <label for="endNumero">Número *</label>
+                <input type="text" id="endNumero" placeholder="Nº" required />
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="endBairro">Bairro *</label>
+              <input type="text" id="endBairro" placeholder="Seu bairro" required />
+            </div>
+            <div class="form-field">
+              <label for="endCidade">Cidade *</label>
+              <input type="text" id="endCidade" placeholder="Sua cidade" required />
+            </div>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <legend class="form-legend">Pagamento</legend>
+            <div class="form-field">
+              <label for="formaPagamento">Forma de pagamento *</label>
+              <select id="formaPagamento" required>
+                <option value="">Selecione...</option>
+                <option value="Cartão de Crédito">Cartão de Crédito</option>
+                <option value="Cartão de Débito">Cartão de Débito</option>
+                <option value="PIX">PIX</option>
+                <option value="Boleto Bancário">Boleto Bancário</option>
+              </select>
+            </div>
+            <div class="form-field" id="parcelasField" style="display:none">
+              <label for="parcelas">Número de parcelas</label>
+              <select id="parcelas">
+                <option value="1">1x à vista</option>
+                <option value="2">2x sem juros</option>
+                <option value="3">3x sem juros</option>
+                <option value="4">4x sem juros</option>
+                <option value="5">5x sem juros</option>
+                <option value="6">6x sem juros</option>
+                <option value="7">7x sem juros</option>
+                <option value="8">8x sem juros</option>
+                <option value="9">9x sem juros</option>
+                <option value="10">10x sem juros</option>
+                <option value="11">11x sem juros</option>
+                <option value="12">12x sem juros</option>
+              </select>
+            </div>
+            <div class="parcela-preview" id="parcelaPreview" style="display:none">
+              <span id="parcelaTexto"></span>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn-finalizar" id="btnFinalizar">
+            <span>Confirmar e Fechar Venda</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS MODAL (Alerta do Admin) -->
+  <div class="modal-overlay" id="successModal" style="display:none">
+    <div class="modal modal--success">
+      <div class="modal__header modal__header--success">
+        <div class="success-icon">✓</div>
+        <h2 class="modal__title">Pedido Confirmado!</h2>
+      </div>
+      <div class="modal__body">
+        <div class="admin-alert" id="adminAlert"></div>
+        <div class="order-details" id="orderDetails"></div>
+        <button class="btn-novo-pedido" id="btnNovoPedido">Fazer novo pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__brand">⬡ Rede Casa Nobre</div>
+    <p class="footer__copy">© 2025 Rede Casa Nobre. Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+{
+  "produtos": [
+    {
+      "id": 1,
+      "nome": "Cadeira Giratória Nordic Duo",
+      "preco": 1290.00,
+      "categoria": "Sala",
+      "imagem": "cadeira.jpeg",
+      "descricao": "Estrutura em madeira maciça, assento em linho bege, base giratória. Par com acabamento em nogueira.",
+      "estoque": 5
+    },
+    {
+      "id": 2,
+      "nome": "Sofá Modular Orgânico Cinza",
+      "preco": 4850.00,
+      "categoria": "Sala",
+      "imagem": "sofa-3.jpg",
+      "descricao": "Design orgânico arredondado, tecido bouclê cinza claro, almofadas lombares inclusas. Conjunto com rack ripado.",
+      "estoque": 3
+    },
+    {
+      "id": 3,
+      "nome": "Mesa de Jantar Redonda Madeira Natural",
+      "preco": 2180.00,
+      "categoria": "Sala de Jantar",
+      "imagem": "mesa.jpeg",
+      "descricao": "Tampo redondo em madeira natural com lazy susan, pé central orgânico. Acompanha 4 cadeiras.",
+      "estoque": 4
+    },
+    {
+      "id": 4,
+      "nome": "Conjunto Mesa Teca 10 Lugares",
+      "preco": 5990.00,
+      "categoria": "Sala de Jantar",
+      "imagem": "mesa2.jpeg",
+      "descricao": "Mesa retangular em madeira de teca maciça, 10 cadeiras com braço e estofado branco. Elegância clássica.",
+      "estoque": 2
+    },
+    {
+      "id": 5,
+      "nome": "Mesa com Tampo Preto e Cadeiras Cesca",
+      "preco": 3450.00,
+      "categoria": "Sala de Jantar",
+      "imagem": "mesa-3.jpeg",
+      "descricao": "Tampo laminado preto fosco, base em madeira bicolor. Cadeiras estilo Cesca com tela e estrutura cromada.",
+      "estoque": 3
+    },
+    {
+      "id": 6,
+      "nome": "Mesa Jantar Tampo Vidro Branco 4 Lugares",
+      "preco": 1980.00,
+      "categoria": "Sala de Jantar",
+      "imagem": "mesa-4.jpeg",
+      "descricao": "Tampo em vidro branco brilhante, pés em madeira maciça. Cadeiras veludo cinza com encosto arredondado.",
+      "estoque": 6
+    },
+    {
+      "id": 7,
+      "nome": "Sofá Verde Musgo Modular",
+      "preco": 3750.00,
+      "categoria": "Sala",
+      "imagem": "sala-1.jpeg",
+      "descricao": "Estrutura modular em tecido verde musgo, pés em metal preto. Mesa de centro em concreto inclusa.",
+      "estoque": 4
+    },
+    {
+      "id": 8,
+      "nome": "Sofá Retrátil Cama Linho Bege",
+      "preco": 2890.00,
+      "categoria": "Sala",
+      "imagem": "sofa.jpeg",
+      "descricao": "Sofá retrátil e reclinável, capa removível em linho bege, almofadas soltas com textura. Conforto máximo.",
+      "estoque": 5
+    },
+    {
+      "id": 9,
+      "nome": "Sofá Chaise Bouclê Off-White",
+      "preco": 4200.00,
+      "categoria": "Sala",
+      "imagem": "sofa-2.jpeg",
+      "descricao": "Sofá com chaise em tecido bouclê off-white, design contemporâneo com mesa lateral octagonal inclusa.",
+      "estoque": 3
+    },
+    {
+      "id": 10,
+      "nome": "Sofá 3 Lugares Veludo Terracota",
+      "preco": 3100.00,
+      "categoria": "Sala",
+      "imagem": "sofa-4.jpg",
+      "descricao": "Sofá 3 lugares em veludo terracota, pés dourados, almofadas decorativas. Peça statement para a sala.",
+      "estoque": 4
+    }
+  ],
+  "vendas": []
+}
